@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="sidebar">
+        <h3>Настройки</h3>
+        <form method="POST">
+            <div class="form-group">
+                <label>Уведомлять за (дней):</label>
+                <input type="number" name="days" value="{{ notify_days }}" min="1" max="365">
+            </div>
+            <button type="submit">Сохранить</button>
+        </form>
+
+        <hr>
+        <p>Текущая дата: {{ current_date }}</p>
+        <p>Показано олимпиад: {{ olympiads|length }}</p>
+        <p><a href="/dashboard?date=2024-12-01">Тест: 1 декабря 2024</a></p>
+    </div>
+
+    <div class="content">
+        <h2>Ближайшие олимпиады ({{ notify_days }} дней)</h2>
+
+        {% if olympiads %}
+            {% for o in olympiads %}
+                <div class="card">
+                    <div class="card-header">
+                        <strong>{{ o.date }}</strong>
+                        {% if o.days_left >= 0 %}
+                        <span class="badge">через {{ o.days_left }} дней</span>
+                        {% endif %}
+                    </div>
+                    <div class="card-body">
+                        <h4>{{ o.title }}</h4>
+                        {% if o.link != '#' %}
+                        <p><a href="{{ o.link }}" target="_blank">Сайт олимпиады</a></p>
+                        {% else %}
+                        <p class="no-link">Ссылка не указана</p>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>На ближайшие {{ notify_days }} дней олимпиад не найдено.</p>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+.container { display: flex; gap: 20px; margin-top: 20px; }
+.sidebar { width: 250px; }
+.content { flex: 1; }
+.card { border: 1px solid #ddd; border-radius: 5px; margin-bottom: 15px; }
+.card-header { background: #f5f5f5; padding: 10px 15px; border-bottom: 1px solid #ddd; }
+.card-body { padding: 15px; }
+.badge { background: #4a6fa5; color: white; padding: 2px 8px; border-radius: 10px; font-size: 0.9em; }
+.no-link { color: #888; font-style: italic; }
+</style>
+{% endblock %}

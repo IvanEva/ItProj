@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="max-width: 500px; margin: 0 auto;">
+    <h2 style="text-align: center; margin-bottom: 30px; color: #333;">Вход / Регистрация</h2>
+
+    <!-- Форма входа -->
+    <div style="margin-bottom: 40px;">
+        <h3 style="color: #4a6fa5; margin-bottom: 20px;">Войти в систему</h3>
+        <form method="POST" action="/login">
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; color: #555;">Имя пользователя:</label>
+                <input type="text" name="username" required
+                       style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 5px; color: #555;">Пароль:</label>
+                <input type="password" name="password" required
+                       style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+            </div>
+
+            <button type="submit"
+                    style="background: #4a6fa5; color: white; padding: 12px 24px; border: none; border-radius: 5px; cursor: pointer; width: 100%;">
+                Войти
+            </button>
+        </form>
+    </div>
+
+    <!-- Разделитель -->
+    <hr style="margin: 30px 0; border: none; border-top: 1px solid #eee;">
+
+    <!-- Форма регистрации -->
+    <div>
+        <h3 style="color: #4a6fa5; margin-bottom: 20px;">Зарегистрироваться</h3>
+        <form method="POST" action="/register">
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; color: #555;">Имя пользователя:</label>
+                <input type="text" name="username" required
+                       style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 5px; color: #555;">Пароль (мин. 6 символов):</label>
+                <input type="password" name="password" required minlength="6"
+                       style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+            </div>
+
+            <button type="submit"
+                    style="background: #28a745; color: white; padding: 12px 24px; border: none; border-radius: 5px; cursor: pointer; width: 100%;">
+                Зарегистрироваться
+            </button>
+        </form>
+    </div>
+
+    <!-- Тестовый пользователь -->
+    <div style="margin-top: 40px; padding: 20px; background: #f8f9fa; border-radius: 5px; text-align: center;">
+        <h4 style="color: #666; margin-bottom: 10px;">Тестовый доступ</h4>
+        <p style="color: #888; margin-bottom: 10px;">Для быстрого тестирования используйте:</p>
+        <p><strong>Логин:</strong> test</p>
+        <p><strong>Пароль:</strong> test123</p>
+    </div>
+</div>
+{% endblock %}

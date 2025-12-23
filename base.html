@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Уведомления об олимпиадах</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; }
+        header { background: #4a6fa5; color: white; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+        nav a { color: white; margin-right: 15px; text-decoration: none; }
+        .container { display: flex; gap: 20px; }
+        .sidebar { width: 250px; }
+        .content { flex: 1; }
+        .card { border: 1px solid #ddd; padding: 15px; margin-bottom: 15px; border-radius: 5px; }
+        .subject { background: #e3f2fd; padding: 3px 8px; border-radius: 3px; font-size: 0.9em; }
+        .form-group { margin-bottom: 15px; }
+        input, select { width: 100%; padding: 8px; margin-top: 5px; }
+        button { background: #4a6fa5; color: white; border: none; padding: 10px 20px; cursor: pointer; }
+        .error { color: red; }
+        .success { color: green; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📚 Уведомления об олимпиадах</h1>
+        <nav>
+            {% if session.user_id %}
+                <a href="/dashboard">Личный кабинет</a>
+                <a href="/all_olympiads">Все олимпиады</a>
+                <a href="/help">Помощь</a>
+                <a href="/logout">Выйти ({{ session.username }})</a>
+            {% else %}
+                <a href="/">Вход</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for msg in messages %}
+                <div class="success">{{ msg }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+</body>
+</html>

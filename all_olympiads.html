@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Все олимпиады ({{ count }})</h2>
+
+{% if olympiads %}
+    {% for o in olympiads %}
+        <div class="card" style="margin-bottom: 15px; padding: 15px; border: 1px solid #ddd;">
+            <p><strong>Дата:</strong> {{ o.date }}</p>
+            <p><strong>Название:</strong> {{ o.title }}</p>
+            {% if o.link != '#' %}
+            <p><strong>Сайт:</strong> <a href="{{ o.link }}" target="_blank">{{ o.link }}</a></p>
+            {% endif %}
+        </div>
+    {% endfor %}
+{% else %}
+    <p>Олимпиады не найдены в календаре.</p>
+{% endif %}
+{% endblock %}
